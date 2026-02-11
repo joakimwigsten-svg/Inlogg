@@ -92,3 +92,17 @@ function renderError(message) {
 
     button.addEventListener('click', renderLogin);
 }
+
+function handleLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    
+    if (username === USERNAME && password === PASSWORD) {
+        renderWelcome(username);
+    } else {
+        renderError();
+    }
+}
+
+renderLogin();
