@@ -67,3 +67,28 @@ function renderWelcome(name) {
     button.addEventListener('click', renderLogin);
 
 }
+
+function renderError(message) {
+    app.innerHTML = '';
+
+    const div = document.createElement('div');
+    div.className = 'error';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Fel lösenord eller användarnamn';
+
+    const p = document.createElement('p');
+    p.textContent = 'Var god försök igen.';
+
+    const button = document.createElement('button');
+    button.id = 'backbutton';
+    button.textContent = 'Försök igen';
+
+    div.appendChild(h2);
+    div.appendChild(p);
+    div.appendChild(button);
+
+    app.appendChild(div);
+
+    button.addEventListener('click', renderLogin);
+}
