@@ -41,3 +41,29 @@ function renderLogin() {
     form.addEventListener('submit', handleLogin); 
 
 }
+
+function renderWelcome(name) {
+    app.innerHTML = '';
+    
+    const div = document.createElement('div');
+    div.className = 'welcome';
+
+    const h2 = document.createElement('h2');
+    h2.textContent = `Välkommen, ${name}!`;
+
+    const p = document.createElement('p');
+    p.textContent = 'Du har loggat in framgångsrikt.';
+    
+    const button = document.createElement('button');
+    button.textContent = 'Logga ut';
+    button.addEventListener('click', renderLogin);
+
+    div.appendChild(h2);
+    div.appendChild(p);
+    div.appendChild(button);
+
+    app.appendChild(div);
+
+    button.addEventListener('click', renderLogin);
+
+}
